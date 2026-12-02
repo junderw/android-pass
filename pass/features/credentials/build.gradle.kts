@@ -59,6 +59,7 @@ android {
 dependencies {
     implementation(libs.accompanist.navigation.material)
     implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentialsProviderevents)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.core.compose)
@@ -90,6 +91,7 @@ dependencies {
     implementation(projects.pass.common.api)
     implementation(projects.pass.commonPresentation.api)
     implementation(projects.pass.commonPresentation.impl)
+    implementation(projects.pass.commonRust.api)
     implementation(projects.pass.commonUi.api)
     implementation(projects.pass.commonUi.impl)
     implementation(projects.pass.commonUiModels.api)

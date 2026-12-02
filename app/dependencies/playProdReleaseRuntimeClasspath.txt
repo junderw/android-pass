@@ -69,7 +69,8 @@ androidx.core:core-ktx:1.17.0
 androidx.core:core-splashscreen:1.0.1
 androidx.core:core-viewtree:1.0.0
 androidx.core:core:1.17.0
-androidx.credentials:credentials:1.5.0
+androidx.credentials.providerevents:providerevents:1.0.0-beta01
+androidx.credentials:credentials:1.6.0
 androidx.cursoradapter:cursoradapter:1.0.0
 androidx.customview:customview-poolingcontainer:1.0.0
 androidx.customview:customview:1.1.0
