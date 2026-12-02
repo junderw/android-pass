@@ -26,6 +26,8 @@ import proton.android.pass.common.api.FlowUtils.testFlow
 import proton.android.pass.common.api.Option
 import proton.android.pass.data.api.ItemCountSummary
 import proton.android.pass.data.api.ItemPendingEvent
+import proton.android.pass.data.api.repositories.ImportItemContent
+import proton.android.pass.data.api.repositories.ImportItemsResult
 import proton.android.pass.data.api.repositories.ItemRepository
 import proton.android.pass.data.api.repositories.ItemRevision
 import proton.android.pass.data.api.repositories.MigrateItemsResult
@@ -76,6 +78,13 @@ class FakeItemRepository @Inject constructor() : ItemRepository {
     private val deleteLocalItemsMemory: MutableList<DeleteLocalItemsPayload> = mutableListOf()
     private val refreshItemMemory: MutableList<RefreshItemPayload> = mutableListOf()
     var onRefreshItem: ((RefreshItemPayload) -> Unit)? = null
+    private val importItemsMemory: MutableList<Pair<ShareId, List<ImportItemContent>>> = mutableListOf()
+    private var importItemsResult: (List<ImportItemContent>) -> ImportItemsResult = { items ->
+        ImportItemsResult(
+            importedItemIds = items.indices.map { index -> ItemId("imported-$index") },
+            failedItemCount = 0
+        )
+    }
     private var refreshItemsResult: Result<Unit> = Result.success(Unit)
     private val indexPendingEventMemory: MutableList<ItemPendingEvent> = mutableListOf()
     var onIndexPendingEvent: ((ItemPendingEvent) -> Unit)? = null
@@ -480,6 +489,21 @@ class FakeItemRepository @Inject constructor() : ItemRepository {
         itemIds: List<ItemId>
     ) {
         TODO("Not yet implemented")
+    }
+
+    fun getImportItemsMemory(): List<Pair<ShareId, List<ImportItemContent>>> = importItemsMemory
+
+    fun setImportItemsResult(delegate: (List<ImportItemContent>) -> ImportItemsResult) {
+        importItemsResult = delegate
+    }
+
+    override suspend fun importItems(
+        userId: UserId,
+        shareId: ShareId,
+        items: List<ImportItemContent>
+    ): ImportItemsResult {
+        importItemsMemory.add(shareId to items)
+        return importItemsResult(items)
     }
 
     override suspend fun getItemByAliasEmail(userId: UserId, aliasEmail: String): Item? {

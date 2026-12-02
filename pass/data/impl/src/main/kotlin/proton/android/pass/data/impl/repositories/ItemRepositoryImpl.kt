@@ -55,6 +55,8 @@ import proton.android.pass.data.api.crypto.GetShareAndItemKey
 import proton.android.pass.data.api.errors.ItemNotFoundError
 import proton.android.pass.data.api.errors.RetryableException
 import proton.android.pass.data.api.errors.UserIdNotAvailableError
+import proton.android.pass.data.api.repositories.ImportItemContent
+import proton.android.pass.data.api.repositories.ImportItemsResult
 import proton.android.pass.data.api.repositories.ItemRepository
 import proton.android.pass.data.api.repositories.ItemRevision
 import proton.android.pass.data.api.repositories.MigrateItemsResult
@@ -82,6 +84,8 @@ import proton.android.pass.data.impl.local.LocalItemDataSource
 import proton.android.pass.data.impl.remote.RemoteItemDataSource
 import proton.android.pass.data.impl.requests.CreateAliasRequest
 import proton.android.pass.data.impl.requests.CreateItemAliasRequest
+import proton.android.pass.data.impl.requests.ImportItemRequest
+import proton.android.pass.data.impl.requests.ImportItemsBatchRequest
 import proton.android.pass.data.impl.requests.ItemKeyBody
 import proton.android.pass.data.impl.requests.MigrateItemsBody
 import proton.android.pass.data.impl.requests.MigrateItemsRequest
@@ -1402,6 +1406,58 @@ class ItemRepositoryImpl @Inject constructor(
             items = items,
             destinationFolderId = destinationFolderId
         )
+    }
+
+    override suspend fun importItems(
+        userId: UserId,
+        shareId: ShareId,
+        items: List<ImportItemContent>
+    ): ImportItemsResult {
+        if (items.isEmpty()) return ImportItemsResult(importedItemIds = emptyList(), failedItemCount = 0)
+
+        val addressId = getUserAddressForShare(userId, shareId).addressId
+        val share = shareRepository.getById(userId, shareId)
+        val shareKey = shareKeyRepository.getLatestKeyForShare(shareId).first()
+
+        val importedItemIds = mutableListOf<ItemId>()
+        var failedItemCount = 0
+
+        items.chunked(MAX_BATCH_ITEMS_PER_REQUEST).forEach { chunk ->
+            safeRunCatching {
+                val body = ImportItemsBatchRequest(
+                    items = chunk.map { item ->
+                        ImportItemRequest(
+                            item = createItem.createFromSerialized(shareKey, item.serializedContent).toRequest()
+                        )
+                    }
+                )
+                val revisions = remoteItemDataSource.importItems(userId, shareId, body)
+                val entities = encryptionContextProvider.withEncryptionContextSuspendable {
+                    revisions.map { revision ->
+                        itemResponseToEntity(
+                            userId = userId,
+                            addressId = addressId,
+                            itemRevision = revision,
+                            share = share,
+                            shareKeys = listOf(shareKey),
+                            folderKey = null,
+                            encryptionContext = this
+                        )
+                    }
+                }
+                localItemDataSource.upsertItems(entities)
+                entities.map { entity -> ItemId(entity.id) }
+            }.onSuccess { chunkItemIds ->
+                importedItemIds.addAll(chunkItemIds)
+                searchIndexRepository.indexItems(userId, chunkItemIds.map { itemId -> shareId to itemId })
+            }.onFailure { error ->
+                failedItemCount += chunk.size
+                PassLogger.w(TAG, "Error importing a chunk of ${chunk.size} items")
+                PassLogger.w(TAG, error)
+            }
+        }
+
+        return ImportItemsResult(importedItemIds = importedItemIds, failedItemCount = failedItemCount)
     }
 
     @Suppress("LongMethod")

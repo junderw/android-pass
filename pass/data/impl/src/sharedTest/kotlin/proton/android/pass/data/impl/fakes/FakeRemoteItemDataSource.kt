@@ -25,6 +25,7 @@ import proton.android.pass.data.impl.remote.RemoteItemDataSource
 import proton.android.pass.data.impl.requests.CreateAliasRequest
 import proton.android.pass.data.impl.requests.CreateItemAliasRequest
 import proton.android.pass.data.impl.requests.CreateItemRequest
+import proton.android.pass.data.impl.requests.ImportItemsBatchRequest
 import proton.android.pass.data.impl.requests.MigrateItemsRequest
 import proton.android.pass.data.impl.requests.MoveItemsToFolderRequest
 import proton.android.pass.data.impl.requests.TrashItemsRequest
@@ -58,6 +59,8 @@ class FakeRemoteItemDataSource : RemoteItemDataSource {
 
     private var migrateItemsCallCount = 0
     private var migrateItemsResponse: () -> List<ItemRevision> = { emptyList() }
+    private val importItemsMemory: MutableList<ImportItemsBatchRequest> = mutableListOf()
+    private var importItemsResponse: (ImportItemsBatchRequest) -> List<ItemRevision> = { emptyList() }
     private var moveItemsToFolderCallCount = 0
     private var moveItemsToFolderResponse: () -> List<MoveItemRevisionApiModel> = { emptyList() }
     private val moveItemsToFolderMemory: MutableList<MoveItemsToFolderRequest> = mutableListOf()
@@ -193,6 +196,21 @@ class FakeRemoteItemDataSource : RemoteItemDataSource {
     ): List<ItemRevision> {
         migrateItemsCallCount++
         return migrateItemsResponse()
+    }
+
+    override suspend fun importItems(
+        userId: UserId,
+        shareId: ShareId,
+        body: ImportItemsBatchRequest
+    ): List<ItemRevision> {
+        importItemsMemory.add(body)
+        return importItemsResponse(body)
+    }
+
+    fun getImportItemsMemory(): List<ImportItemsBatchRequest> = importItemsMemory
+
+    fun setImportItemsResponse(delegate: (ImportItemsBatchRequest) -> List<ItemRevision>) {
+        importItemsResponse = delegate
     }
 
     fun getMoveItemsToFolderCallCount(): Int = moveItemsToFolderCallCount

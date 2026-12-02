@@ -248,6 +248,18 @@ interface ItemRepository {
         itemIds: List<ItemId>
     )
 
+    /**
+     * Creates the given items in [shareId] using the batch import endpoint.
+     *
+     * Items are sent in chunks; a failing chunk does not prevent the remaining chunks from being
+     * imported, and its items are reported in [ImportItemsResult.failedItemCount].
+     */
+    suspend fun importItems(
+        userId: UserId,
+        shareId: ShareId,
+        items: List<ImportItemContent>
+    ): ImportItemsResult
+
     suspend fun getItemByAliasEmail(userId: UserId, aliasEmail: String): Item?
 
     suspend fun pinItems(items: List<Pair<ShareId, ItemId>>): PinItemsResult
@@ -304,6 +316,23 @@ interface ItemRepository {
 data class VaultProgress(
     val total: Int,
     val current: Int
+)
+
+/**
+ * An item to import, serialized as the Proton Pass item protobuf.
+ */
+data class ImportItemContent(val serializedContent: ByteArray) {
+
+    override fun equals(other: Any?): Boolean = other is ImportItemContent &&
+        serializedContent.contentEquals(other.serializedContent)
+
+    override fun hashCode(): Int = serializedContent.contentHashCode()
+
+}
+
+data class ImportItemsResult(
+    val importedItemIds: List<ItemId>,
+    val failedItemCount: Int
 )
 
 data class SetShareItemsResult(

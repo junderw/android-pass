@@ -39,6 +39,7 @@ import proton.android.pass.data.impl.requests.CreateVaultRequest
 import proton.android.pass.data.impl.requests.DeleteFoldersRequest
 import proton.android.pass.data.impl.requests.ExtraPasswordSendSrpDataRequest
 import proton.android.pass.data.impl.requests.ItemReadRequest
+import proton.android.pass.data.impl.requests.ImportItemsBatchRequest
 import proton.android.pass.data.impl.requests.MigrateItemsRequest
 import proton.android.pass.data.impl.requests.TelemetryGrowthEventRequest
 import proton.android.pass.data.impl.requests.MoveItemsToFolderRequest
@@ -109,6 +110,7 @@ import proton.android.pass.data.impl.responses.GetSharesResponse
 import proton.android.pass.data.impl.responses.GetUserNotificationsResponse
 import proton.android.pass.data.impl.responses.InviteRecommendationsOrganizationResponse
 import proton.android.pass.data.impl.responses.InviteRecommendationsSuggestedResponse
+import proton.android.pass.data.impl.responses.ImportItemsBatchResponse
 import proton.android.pass.data.impl.responses.ItemRevisionResponse
 import proton.android.pass.data.impl.responses.LastEventIdResponse
 import proton.android.pass.data.impl.responses.MigrateItemsResponse
@@ -255,6 +257,12 @@ interface PasswordManagerApi : BaseRetrofitApi {
 
     @PUT("$PREFIX/share/{shareId}/item/share")
     suspend fun migrateItems(@Path("shareId") shareId: String, @Body request: MigrateItemsRequest): MigrateItemsResponse
+
+    @POST("$PREFIX/share/{shareId}/item/import/batch")
+    suspend fun importItems(
+        @Path("shareId") shareId: String,
+        @Body request: ImportItemsBatchRequest
+    ): ImportItemsBatchResponse
 
     @PUT("$PREFIX/share/{shareId}/item/folder")
     suspend fun moveItemsToFolder(

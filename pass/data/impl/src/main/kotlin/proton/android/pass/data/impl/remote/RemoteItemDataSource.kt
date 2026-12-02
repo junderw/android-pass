@@ -22,6 +22,7 @@ import proton.android.pass.data.api.repositories.ItemRevision
 import proton.android.pass.data.impl.requests.CreateAliasRequest
 import proton.android.pass.data.impl.requests.CreateItemAliasRequest
 import proton.android.pass.data.impl.requests.CreateItemRequest
+import proton.android.pass.data.impl.requests.ImportItemsBatchRequest
 import proton.android.pass.data.impl.requests.MigrateItemsRequest
 import proton.android.pass.data.impl.requests.MoveItemsToFolderRequest
 import proton.android.pass.data.impl.responses.MoveItemRevisionApiModel
@@ -111,6 +112,12 @@ interface RemoteItemDataSource {
         userId: UserId,
         shareId: ShareId,
         body: MigrateItemsRequest
+    ): List<ItemRevision>
+
+    suspend fun importItems(
+        userId: UserId,
+        shareId: ShareId,
+        body: ImportItemsBatchRequest
     ): List<ItemRevision>
 
     suspend fun moveItemsToFolder(

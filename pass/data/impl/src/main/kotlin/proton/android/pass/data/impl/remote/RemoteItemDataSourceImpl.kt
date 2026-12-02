@@ -37,6 +37,7 @@ import proton.android.pass.data.impl.remote.RemoteDataSourceConstants.PAGE_SIZE
 import proton.android.pass.data.impl.requests.CreateAliasRequest
 import proton.android.pass.data.impl.requests.CreateItemAliasRequest
 import proton.android.pass.data.impl.requests.CreateItemRequest
+import proton.android.pass.data.impl.requests.ImportItemsBatchRequest
 import proton.android.pass.data.impl.requests.MigrateItemsRequest
 import proton.android.pass.data.impl.requests.MoveItemsToFolderRequest
 import proton.android.pass.data.impl.responses.MoveItemRevisionApiModel
@@ -245,6 +246,17 @@ class RemoteItemDataSourceImpl @Inject constructor(
             .invoke { updateLastUsedTime(shareId.id, itemId.id, UpdateLastUsedTimeRequest(now)) }
             .valueOrThrow
     }
+
+    override suspend fun importItems(
+        userId: UserId,
+        shareId: ShareId,
+        body: ImportItemsBatchRequest
+    ): List<ItemRevision> = api.get<PasswordManagerApi>(userId)
+        .invoke { importItems(shareId.id, body) }
+        .valueOrThrow
+        .revisions
+        .revisions
+        .toDomain()
 
     override suspend fun migrateItems(
         userId: UserId,
