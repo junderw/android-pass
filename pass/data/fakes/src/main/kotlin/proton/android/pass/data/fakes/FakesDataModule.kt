@@ -37,6 +37,12 @@ import proton.android.pass.data.api.usecases.ObserveSecurityKeys
 import proton.android.pass.data.api.usecases.SignOutAccount
 import proton.android.pass.data.api.usecases.compromisedpassword.ObserveCompromisedPasswords
 import proton.android.pass.data.api.usecases.compromisedpassword.RefreshCompromisedPasswords
+import proton.android.pass.data.api.usecases.credentialexchange.ExportCredentialsToCxf
+import proton.android.pass.data.api.usecases.credentialexchange.GetCredentialExchangePolicy
+import proton.android.pass.data.api.usecases.credentialexchange.ImportCredentialsFromCxf
+import proton.android.pass.data.fakes.usecases.credentialexchange.FakeExportCredentialsToCxf
+import proton.android.pass.data.fakes.usecases.credentialexchange.FakeGetCredentialExchangePolicy
+import proton.android.pass.data.fakes.usecases.credentialexchange.FakeImportCredentialsFromCxf
 import proton.android.pass.data.fakes.usecases.FakeCheckFreeUserLimit
 import proton.android.pass.data.fakes.usecases.FakeGetFreeUserCount
 import proton.android.pass.data.fakes.usecases.FakeIsSecurityKeysEnabled
@@ -1594,4 +1600,13 @@ abstract class FakesDataModule {
 
     @Binds
     abstract fun bindRenameDraftAttachment(impl: FakeRenameDraftAttachment): RenameDraftAttachment
+
+    @Binds
+    abstract fun bindGetCredentialExchangePolicy(impl: FakeGetCredentialExchangePolicy): GetCredentialExchangePolicy
+
+    @Binds
+    abstract fun bindExportCredentialsToCxf(impl: FakeExportCredentialsToCxf): ExportCredentialsToCxf
+
+    @Binds
+    abstract fun bindImportCredentialsFromCxf(impl: FakeImportCredentialsFromCxf): ImportCredentialsFromCxf
 }

@@ -34,6 +34,9 @@ import proton.android.pass.data.api.usecases.SignOutAccount
 import proton.android.pass.data.api.usecases.compromisedpassword.ObserveCompromisedPasswords
 import proton.android.pass.data.api.usecases.compromisedpassword.RefreshCompromisedPasswords
 import proton.android.pass.data.api.usecases.CanDisplayTotp
+import proton.android.pass.data.api.usecases.credentialexchange.ExportCredentialsToCxf
+import proton.android.pass.data.api.usecases.credentialexchange.GetCredentialExchangePolicy
+import proton.android.pass.data.api.usecases.credentialexchange.ImportCredentialsFromCxf
 import proton.android.pass.data.impl.usecases.CheckFreeUserLimitImpl
 import proton.android.pass.data.impl.usecases.GetExploreTabExperimentVariantImpl
 import proton.android.pass.data.impl.usecases.GetFreeUserCountImpl
@@ -660,6 +663,9 @@ import proton.android.pass.data.impl.usecases.sync.MarkFolderForceSyncCompletedI
 import proton.android.pass.data.impl.usecases.tooltips.DisableTooltipImpl
 import proton.android.pass.data.impl.usecases.tooltips.ObserveTooltipEnabledImpl
 import proton.android.pass.data.impl.usecases.VerifyDigitalAssetLinksForCredentialSharingImpl
+import proton.android.pass.data.impl.usecases.credentialexchange.ExportCredentialsToCxfImpl
+import proton.android.pass.data.impl.usecases.credentialexchange.GetCredentialExchangePolicyImpl
+import proton.android.pass.data.impl.usecases.credentialexchange.ImportCredentialsFromCxfImpl
 import proton.android.pass.data.impl.usecases.vaults.ObserveVaultsGroupedByShareIdImpl
 import proton.android.pass.data.impl.usecases.vaults.ObserveVaultsGroupedByVisibilityImpl
 import javax.inject.Singleton
@@ -1727,5 +1733,14 @@ abstract class DataUseCaseModule {
 
     @Binds
     abstract fun bindRefreshCompromisedPasswords(impl: RefreshCompromisedPasswordsImpl): RefreshCompromisedPasswords
+
+    @Binds
+    abstract fun bindGetCredentialExchangePolicy(impl: GetCredentialExchangePolicyImpl): GetCredentialExchangePolicy
+
+    @Binds
+    abstract fun bindExportCredentialsToCxf(impl: ExportCredentialsToCxfImpl): ExportCredentialsToCxf
+
+    @Binds
+    abstract fun bindImportCredentialsFromCxf(impl: ImportCredentialsFromCxfImpl): ImportCredentialsFromCxf
 
 }

@@ -52,7 +52,13 @@ data class OrganizationGetOrganizationSettings(
     @SerialName("PublicLinkMode")
     val publicLinkMode: Int?,
     @SerialName("AliasCreateMode")
-    val aliasCreateMode: Int?
+    val aliasCreateMode: Int?,
+    @SerialName("ExportMode")
+    val exportMode: Int? = null,
+    @SerialName("CanStoreTotp")
+    val canStoreTotp: Int? = null,
+    @SerialName("CanStorePasskey")
+    val canStorePasskey: Int? = null
 )
 
 @Serializable
