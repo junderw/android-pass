@@ -37,6 +37,9 @@ class FakeCreateItem : CreateItem {
     override fun create(parentKey: InviteKey, itemContents: ItemContents): EncryptedCreateItem =
         payload ?: throw IllegalStateException("payload is not set")
 
+    override fun createFromSerialized(parentKey: InviteKey, serializedItem: ByteArray): EncryptedCreateItem =
+        payload ?: throw IllegalStateException("payload is not set")
+
     companion object {
         fun createPayload(): EncryptedCreateItem {
             val key = EncryptionKey.generate()

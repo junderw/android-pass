@@ -30,4 +30,9 @@ data class EncryptedCreateItem(
 
 interface CreateItem {
     fun create(parentKey: InviteKey, itemContents: ItemContents): EncryptedCreateItem
+
+    /**
+     * Encrypts an item whose content is already serialized as the Proton Pass item protobuf.
+     */
+    fun createFromSerialized(parentKey: InviteKey, serializedItem: ByteArray): EncryptedCreateItem
 }

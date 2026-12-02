@@ -39,6 +39,10 @@ class CreateItemImpl @Inject constructor(
         val serializedItem = encryptionContextProvider.withEncryptionContext {
             itemContentSerializer.serializeItem(itemContents, this)
         }
+        return createFromSerialized(parentKey, serializedItem)
+    }
+
+    override fun createFromSerialized(parentKey: InviteKey, serializedItem: ByteArray): EncryptedCreateItem {
         val itemKey = EncryptionKey.generate()
 
         val encryptedContents = encryptionContextProvider.withEncryptionContext(itemKey.clone()) {
