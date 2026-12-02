@@ -809,6 +809,7 @@ dependencies {
 }
 
 afterEvaluate {
+    if ("compileDevBlackDebugAndroidTestKotlin" !in tasks.names) return@afterEvaluate
     val compileSteps = tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>(
         "compileDevBlackDebugAndroidTestKotlin"
     )
