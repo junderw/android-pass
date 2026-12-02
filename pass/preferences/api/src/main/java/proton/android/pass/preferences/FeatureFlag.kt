@@ -83,5 +83,11 @@ enum class FeatureFlag(
         description = "Send the sampled autofill, Credential Manager and passkey outcome events",
         key = "PassAutofillPasskeyTelemetry",
         isEnabledDefault = false
+    ),
+    PASS_CREDENTIAL_EXCHANGE(
+        title = "Credential exchange",
+        description = "Import and export credentials with other apps through the Android credential transfer API",
+        key = "PassCredentialExchange",
+        isEnabledDefault = false
     )
 }

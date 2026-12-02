@@ -34,6 +34,7 @@ import proton.android.pass.preferences.FeatureFlag.PASS_OFFLINE_ATTACHMENTS
 import proton.android.pass.preferences.FeatureFlag.PASS_FOLDER_NAVIGATION
 import proton.android.pass.preferences.FeatureFlag.PASS_FORCE_SYNC_FOLDERS
 import proton.android.pass.preferences.FeatureFlag.PASS_AUTOFILL_PASSKEY_TELEMETRY
+import proton.android.pass.preferences.FeatureFlag.PASS_CREDENTIAL_EXCHANGE
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -63,6 +64,7 @@ class FakeFeatureFlagsPreferenceRepository @Inject constructor() :
             PASS_FOLDER_NAVIGATION -> it.getOrDefault(PASS_FOLDER_NAVIGATION, false) as T
             PASS_AUTOFILL_PASSKEY_TELEMETRY ->
                 it.getOrDefault(PASS_AUTOFILL_PASSKEY_TELEMETRY, false) as T
+            PASS_CREDENTIAL_EXCHANGE -> it.getOrDefault(PASS_CREDENTIAL_EXCHANGE, false) as T
         }
     }
 

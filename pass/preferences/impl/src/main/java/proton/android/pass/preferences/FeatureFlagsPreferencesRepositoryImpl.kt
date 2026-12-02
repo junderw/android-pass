@@ -53,6 +53,7 @@ import proton.android.pass.preferences.FeatureFlag.PASS_OFFLINE_ATTACHMENTS
 import proton.android.pass.preferences.FeatureFlag.PASS_FOLDER_NAVIGATION
 import proton.android.pass.preferences.FeatureFlag.PASS_FORCE_SYNC_FOLDERS
 import proton.android.pass.preferences.FeatureFlag.PASS_AUTOFILL_PASSKEY_TELEMETRY
+import proton.android.pass.preferences.FeatureFlag.PASS_CREDENTIAL_EXCHANGE
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -134,6 +135,11 @@ class FeatureFlagsPreferencesRepositoryImpl @Inject constructor(
             key = featureFlag.key,
             defaultValue = featureFlag.isEnabledDefault
         ) { passAutofillPasskeyTelemetryEnabled.value }
+
+        PASS_CREDENTIAL_EXCHANGE -> getFeatureFlag(
+            key = featureFlag.key,
+            defaultValue = featureFlag.isEnabledDefault
+        ) { passCredentialExchangeEnabled.value }
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -219,6 +225,10 @@ class FeatureFlagsPreferencesRepositoryImpl @Inject constructor(
 
         PASS_AUTOFILL_PASSKEY_TELEMETRY -> setFeatureFlag {
             passAutofillPasskeyTelemetryEnabled = boolFlagPrefProto(value)
+        }
+
+        PASS_CREDENTIAL_EXCHANGE -> setFeatureFlag {
+            passCredentialExchangeEnabled = boolFlagPrefProto(value)
         }
     }
 
@@ -320,6 +330,7 @@ class FeatureFlagsPreferencesRepositoryImpl @Inject constructor(
             PASS_FORCE_SYNC_FOLDERS -> passForceSyncFoldersEnabled
             PASS_FOLDER_NAVIGATION -> passFolderNavigationEnabled
             PASS_AUTOFILL_PASSKEY_TELEMETRY -> passAutofillPasskeyTelemetryEnabled
+            PASS_CREDENTIAL_EXCHANGE -> passCredentialExchangeEnabled
         }.value
     }
 
