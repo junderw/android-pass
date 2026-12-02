@@ -38,9 +38,11 @@ import proton.android.pass.commonrust.api.PasswordScorer
 import proton.android.pass.commonrust.api.SshKeyGenerator
 import proton.android.pass.commonrust.api.UsableShareFilter
 import proton.android.pass.commonrust.api.WifiNetworkQRGenerator
+import proton.android.pass.commonrust.api.credentialexchange.CredentialExchangeSerializer
 import proton.android.pass.commonrust.api.passwords.PasswordGenerator
 import proton.android.pass.commonrust.api.passwords.strengths.PasswordStrengthCalculator
 import proton.android.pass.commonrust.api.usernames.UsernameGenerator
+import proton.android.pass.commonrust.impl.credentialexchange.CredentialExchangeSerializerImpl
 import proton.android.pass.commonrust.impl.passwords.PasswordGeneratorImpl
 import proton.android.pass.commonrust.impl.passwords.strengths.RustPasswordStrengthCalculator
 import proton.android.pass.commonrust.impl.usernames.UsernameGeneratorImpl
@@ -93,6 +95,9 @@ abstract class CommonRustModule {
 
     @[Binds Singleton]
     abstract fun bindItemContentSerializer(impl: ItemContentSerializerImpl): ItemContentSerializer
+
+    @[Binds Singleton]
+    abstract fun bindCredentialExchangeSerializer(impl: CredentialExchangeSerializerImpl): CredentialExchangeSerializer
 
     companion object {
 

@@ -25,4 +25,5 @@ dependencies {
 
     implementation(projects.pass.common.api)
     api(projects.pass.domain)
+    api(libs.kotlinx.datetime)
 }
