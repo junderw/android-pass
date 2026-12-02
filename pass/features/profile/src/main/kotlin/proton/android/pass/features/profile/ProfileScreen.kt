@@ -105,6 +105,7 @@ fun ProfileScreen(
                 ProfileUiEvent.OnAutofillTroubleshootingClick ->
                     onNavigateEvent(ProfileNavigation.AutofillTroubleshooting)
                 ProfileUiEvent.OnFeedbackClick -> onNavigateEvent(ProfileNavigation.Feedback)
+                ProfileUiEvent.OnCredentialImportClick -> onNavigateEvent(ProfileNavigation.CredentialImport)
                 ProfileUiEvent.OnImportExportClick -> openWebsite(context, PASS_IMPORT)
                 ProfileUiEvent.OnRateAppClick -> openWebsite(context, state.passStoreUrl)
                 ProfileUiEvent.OnSettingsClick -> onNavigateEvent(ProfileNavigation.Settings)

@@ -8,6 +8,7 @@
     <string name="profile_option_autofill_troubleshooting">Autofill troubleshooting</string>
     <string name="profile_option_feedback">Feedback</string>
     <string name="profile_option_import_export">Import/export</string>
+    <string name="profile_option_import_from_app">Import from another app</string>
     <string name="profile_option_tutorial">How to use Proton Pass</string>
     <string name="profile_option_rating">Rate app</string>
     <string name="profile_spread_the_word">Spread the word</string>

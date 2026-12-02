@@ -180,7 +180,9 @@ internal fun ProfileContent(
                         },
                         onFeedbackClick = { onEvent(ProfileUiEvent.OnFeedbackClick) },
                         onImportExportClick = { onEvent(ProfileUiEvent.OnImportExportClick) },
-                        onTutorialClick = { onEvent(ProfileUiEvent.OnTutorialClick) }
+                        onTutorialClick = { onEvent(ProfileUiEvent.OnTutorialClick) },
+                        isCredentialImportEnabled = state.isCredentialImportEnabled,
+                        onCredentialImportClick = { onEvent(ProfileUiEvent.OnCredentialImportClick) }
                     )
 
                     SpreadTheWordSection(

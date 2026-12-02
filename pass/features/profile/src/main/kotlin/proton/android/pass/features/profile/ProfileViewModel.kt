@@ -45,6 +45,7 @@ import proton.android.pass.appconfig.api.AppConfig
 import proton.android.pass.appconfig.api.BuildFlavor
 import proton.android.pass.appconfig.api.BuildFlavor.Companion.isQuest
 import proton.android.pass.appconfig.api.BuildFlavor.Companion.passStoreUrl
+import proton.android.pass.appconfig.api.BuildFlavor.Companion.supportCredentialTransfer
 import proton.android.pass.autofill.api.AutofillManager
 import proton.android.pass.autofill.api.AutofillSupportedStatus
 import proton.android.pass.biometry.BiometryManager
@@ -96,6 +97,8 @@ import proton.android.pass.log.api.PassLogger
 import proton.android.pass.notifications.api.SnackbarDispatcher
 import proton.android.pass.passkeys.api.CanDeviceSupportPasskeys
 import proton.android.pass.passkeys.api.PasskeySupport
+import proton.android.pass.preferences.FeatureFlag
+import proton.android.pass.preferences.FeatureFlagsPreferencesRepository
 import proton.android.pass.preferences.AppLockTypePreference
 import proton.android.pass.preferences.AppLockState
 import proton.android.pass.preferences.BiometricSystemLockPreference
@@ -133,7 +136,8 @@ class ProfileViewModel @Inject constructor(
     private val observeAnyAccountHasEnforcedLock: ObserveAnyAccountHasEnforcedLock,
     observeSecureLinksCount: ObserveSecureLinksCount,
     observeUserAccessData: ObserveUserAccessData,
-    canCreateAlias: CanCreateAlias
+    canCreateAlias: CanCreateAlias,
+    featureFlagsPreferencesRepository: FeatureFlagsPreferencesRepository
 ) : ViewModel() {
 
     private val systemLockRefreshTrigger = MutableStateFlow(0)
@@ -323,9 +327,10 @@ class ProfileViewModel @Inject constructor(
         dataStorageStateFlow,
         accountsFlow,
         flowOf(appConfig.flavor.isQuest()),
-        canCreateAlias()
+        canCreateAlias(),
+        featureFlagsPreferencesRepository.get<Boolean>(FeatureFlag.PASS_CREDENTIAL_EXCHANGE)
     ) { appLockSectionState, autofillStatus, itemSummaryUiState, upgradeInfo, event,
-        passkey, secureLinks, dataStorage, accounts, isQuest, canCreateAliases ->
+        passkey, secureLinks, dataStorage, accounts, isQuest, canCreateAliases, isCredentialImportEnabled ->
 
         val (accountType, showUpgradeButton) = processUpgradeInfo(upgradeInfo)
         ProfileUiState(
@@ -343,7 +348,8 @@ class ProfileViewModel @Inject constructor(
             accounts = accounts,
             dataStorageState = dataStorage,
             canDisplaySignInToAnotherDeviceSection = !isQuest,
-            passStoreUrl = appConfig.flavor.passStoreUrl()
+            passStoreUrl = appConfig.flavor.passStoreUrl(),
+            isCredentialImportEnabled = isCredentialImportEnabled && appConfig.flavor.supportCredentialTransfer()
         )
     }.stateIn(
         scope = viewModelScope,

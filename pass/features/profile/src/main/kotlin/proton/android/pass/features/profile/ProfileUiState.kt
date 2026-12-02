@@ -77,7 +77,8 @@ internal data class ProfileUiState(
     val accounts: ImmutableList<AccountListItem>,
     val dataStorageState: DataStorageState,
     val canDisplaySignInToAnotherDeviceSection: Boolean,
-    val passStoreUrl: String
+    val passStoreUrl: String,
+    val isCredentialImportEnabled: Boolean = false
 ) {
 
     internal companion object {

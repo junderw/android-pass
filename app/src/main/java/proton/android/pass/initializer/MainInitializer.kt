@@ -75,6 +75,7 @@ class MainInitializer : Initializer<Unit> {
         AccountListenerInitializer::class.java,
         AppLockListenerInitializer::class.java,
         AttachmentDownloadInitializer::class.java,
+        CredentialExchangeInitializer::class.java,
         DeviceRecoveryInitializer::class.java,
         ThemeObserverInitializer::class.java,
         PublicSuffixListPreloadInitializer::class.java

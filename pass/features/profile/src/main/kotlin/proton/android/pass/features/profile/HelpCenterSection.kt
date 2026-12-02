@@ -42,7 +42,9 @@ fun HelpCenterProfileSection(
     onAutofillTroubleshootingClick: () -> Unit,
     onFeedbackClick: () -> Unit,
     onImportExportClick: () -> Unit,
-    onTutorialClick: () -> Unit
+    onTutorialClick: () -> Unit,
+    isCredentialImportEnabled: Boolean = false,
+    onCredentialImportClick: () -> Unit = {}
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
         Text(
@@ -61,6 +63,13 @@ fun HelpCenterProfileSection(
                 text = stringResource(R.string.profile_option_feedback),
                 onClick = onFeedbackClick
             )
+            if (isCredentialImportEnabled) {
+                PassDivider()
+                SettingOption(
+                    text = stringResource(R.string.profile_option_import_from_app),
+                    onClick = onCredentialImportClick
+                )
+            }
             PassDivider()
             SettingOption(
                 text = stringResource(R.string.profile_option_import_export),

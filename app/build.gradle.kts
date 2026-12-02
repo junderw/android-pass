@@ -504,6 +504,12 @@ dependencies {
         overrides = mapOf("fdroid" to null, "quest" to null, "nogms" to null)
     )
 
+    // Credential transfer goes through Google Play services; other flavors have no provider
+    addSpecialLib(
+        default = libs.androidx.credentialsProvidereventsPlayServices,
+        overrides = mapOf("fdroid" to null, "quest" to null, "nogms" to null)
+    )
+
     implementation(libs.core.plan)
     implementation(libs.core.presentation)
     implementation(libs.core.presentation.compose)

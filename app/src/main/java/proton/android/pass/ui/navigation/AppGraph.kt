@@ -67,6 +67,8 @@ import proton.android.pass.autofill.autofillhealth.troubleshooting.ui.AutofillDi
 import proton.android.pass.autofill.autofillhealth.troubleshooting.ui.AutofillTroubleshootingRoute
 import proton.android.pass.autofill.autofillhealth.troubleshooting.ui.autofillDiagnosticsGraph
 import proton.android.pass.autofill.autofillhealth.troubleshooting.ui.autofillTroubleshootingGraph
+import proton.android.pass.features.credentials.exchange.importing.navigation.CredentialImportNavItem
+import proton.android.pass.features.credentials.exchange.importing.navigation.credentialImportGraph
 import proton.android.pass.features.featureflags.FeatureFlagRoute
 import proton.android.pass.features.featureflags.featureFlagsGraph
 import proton.android.pass.features.home.HOME_ENABLE_BULK_ACTIONS_KEY
@@ -964,6 +966,7 @@ fun NavGraphBuilder.appGraph(
                 ProfileNavigation.Feedback -> appNavigator.navigate(FeedbackBottomsheet)
                 ProfileNavigation.AutofillTroubleshooting ->
                     appNavigator.navigate(AutofillTroubleshootingRoute)
+                ProfileNavigation.CredentialImport -> appNavigator.navigate(CredentialImportNavItem)
                 ProfileNavigation.Report -> dismissBottomSheet {
                     appNavigator.navigate(ReportNavItem)
                 }
@@ -2456,6 +2459,7 @@ fun NavGraphBuilder.appGraph(
         onNavigateToDiagnostics = { appNavigator.navigate(AutofillDiagnosticsRoute) }
     )
     autofillDiagnosticsGraph(onBack = { appNavigator.navigateBack() })
+    credentialImportGraph(onNavigateBack = { appNavigator.navigateBack() })
     securityCenterNavGraph(
         onNavigated = { destination ->
             when (destination) {

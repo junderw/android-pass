@@ -87,6 +87,8 @@ sealed interface ProfileNavigation {
 
     data object AutofillTroubleshooting : ProfileNavigation
 
+    data object CredentialImport : ProfileNavigation
+
     data object Finish : ProfileNavigation
 
     data object Home : ProfileNavigation

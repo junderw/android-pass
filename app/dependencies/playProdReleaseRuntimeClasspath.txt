@@ -69,6 +69,7 @@ androidx.core:core-ktx:1.17.0
 androidx.core:core-splashscreen:1.0.1
 androidx.core:core-viewtree:1.0.0
 androidx.core:core:1.17.0
+androidx.credentials.providerevents:providerevents-play-services:1.0.0-beta01
 androidx.credentials.providerevents:providerevents:1.0.0-beta01
 androidx.credentials:credentials:1.6.0
 androidx.cursoradapter:cursoradapter:1.0.0
@@ -205,12 +206,13 @@ com.google.accompanist:accompanist-placeholder:0.34.0
 com.google.android.datatransport:transport-api:3.0.0
 com.google.android.datatransport:transport-backend-cct:3.1.8
 com.google.android.datatransport:transport-runtime:3.1.8
-com.google.android.gms:play-services-base:18.5.0
+com.google.android.gms:play-services-base:18.7.2
 com.google.android.gms:play-services-basement:18.9.0
 com.google.android.gms:play-services-fido:21.2.0
+com.google.android.gms:play-services-identity-credentials:16.0.0-alpha12
 com.google.android.gms:play-services-location:19.0.0
 com.google.android.gms:play-services-places-placereport:17.0.0
-com.google.android.gms:play-services-tasks:18.2.0
+com.google.android.gms:play-services-tasks:18.3.2
 com.google.android.material:material:1.7.0
 com.google.android.play:app-update-ktx:2.1.0
 com.google.android.play:app-update:2.1.0

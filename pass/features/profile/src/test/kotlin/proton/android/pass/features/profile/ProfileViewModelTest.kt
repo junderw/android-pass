@@ -68,6 +68,7 @@ import proton.android.pass.domain.organizations.OrganizationVaultsPolicy
 import proton.android.pass.features.profile.applocktype.PendingAppLockChangeHolder
 import proton.android.pass.notifications.fakes.FakeSnackbarDispatcher
 import proton.android.pass.passkeys.fakes.FakeCanDeviceSupportPasskeys
+import proton.android.pass.preferences.FakeFeatureFlagsPreferenceRepository
 import proton.android.pass.preferences.AppLockState
 import proton.android.pass.preferences.AppLockTypePreference
 import proton.android.pass.preferences.BiometricSystemLockPreference
@@ -131,7 +132,8 @@ class ProfileViewModelTest {
             observeAnyAccountHasEnforcedLock = observeEnforcedLock,
             observeSecureLinksCount = FakeObserveSecureLinksCount(),
             observeUserAccessData = observeUserAccessData,
-            canCreateAlias = FakeCanCreateAlias()
+            canCreateAlias = FakeCanCreateAlias(),
+            featureFlagsPreferencesRepository = FakeFeatureFlagsPreferenceRepository()
         )
     }
 
